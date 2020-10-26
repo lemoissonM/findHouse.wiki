@@ -1,6 +1,3 @@
-# Créer un assistant agent immobilier sur la plateforme Facebook Messenger avec Wit.ai et NodeJs.
-
-
 D'après le site Mordorintelligence, la valeur du marché des chatbots et assistant virtuels devrait atteindre les 102.29 milliard de dollars américain en 2025. Ils sont de plus en plus adoptés par plusieurs entreprises pour améliorer les services clients et bien d'autres objectifs. 
 Dans ce tutoriel, on va créer étape par étape un chatbot qui permettra aux utilisateurs de chercher des maisons en location ou à vendre sur la plateforme Messenger de Facebook. il pourra alors choisir de voir les détails de la dite maison ou voir la carte de localisation de la maison
 ## Les technologies utilisées
