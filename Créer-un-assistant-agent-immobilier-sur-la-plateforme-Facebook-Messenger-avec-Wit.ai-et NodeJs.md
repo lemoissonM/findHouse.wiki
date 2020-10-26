@@ -121,7 +121,7 @@ Créons ensuite un dossier appelé bot et ajoutons-y trois fichiers :
 3.  **getMapImage**: cette fonction est appelé lorsque l'utilisateur veux visiter la maison, et nous permet d'envoyer à l'utilisateur la carte de l'emplacement de la maison en utilisant le google map static api
 
 
-**Etape 5. Mettons tout ensemble et testons **
+## Etape 5. Mettons tout ensemble et testons 
 
 Nous voici arriver à la fin de notre tutoriel, nous pouvons démarrer notre serveur, démarrer une instance ngrok et enregistrer notre webhook dans les paramètres de l'application.
 
