@@ -135,3 +135,4 @@ Après avoir telechager notre [repository](https://github.com/lemoissonM/findHou
 * https://developers.facebook.com/docs/messenger-platform/getting-started/
 * https://wit.ai/docs/quickstart
 * https://fr.coursera.org/courses?query=node%20js
+* https://github.com/fbsamples/messenger-bot-samples
