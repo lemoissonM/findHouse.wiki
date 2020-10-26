@@ -1,6 +1,7 @@
 D'après le site Mordorintelligence, la valeur du marché des chatbots et assistant virtuels devrait atteindre les 102.29 milliard de dollars américain en 2025. Ils sont de plus en plus adoptés par plusieurs entreprises pour améliorer les services clients et bien d'autres objectifs. 
 Dans ce tutoriel, on va créer étape par étape un chatbot qui permettra aux utilisateurs de chercher des maisons en location ou à vendre sur la plateforme Messenger de Facebook. il pourra alors choisir de voir les détails de la dite maison ou voir la carte de localisation de la maison
 ## Les technologies utilisées
+
 * **Node.js** : Node.js est un environnement d'exécution JavaScript gratuit, open-source et multi-plateforme qui permet aux développeurs d'écrire des outils de ligne de commande et des scripts côté serveur en dehors d'un navigateur selon le site nodejs.dev.
 * **La Plateforme Facebook Messenger** : Avec plus de 2,45 milliards d'utilisateurs, Facebook est parmi les plus grands réseaux sociaux au monde. 
 * **Wit.ai** : C'est un plateforme open source qui offre  des fonctionnalités avancées de traitement du langage naturel (Natural Language Processing, NLP).
@@ -35,7 +36,9 @@ Ayant déjà créer notre application, nous allons sur la page contenant les pro
 
 ![](https://cdn-images-1.medium.com/max/1000/1*qyZOl3MAtq33va6-QYZKvw.png)
 
-Nous allons maintenant ajouter une page à notre application. Si vous n'avez pas encore une page, veuillez d'abord la créer. Ensuite, sur le tableau de bord de l'application, veuillez accéder aux paramètres Messenger. Sur la rubrique Access Token , veuillez cliquer sur le bouton Add or Remove page, choisissez ensuite la page que vous allez ajouter.
+Nous allons maintenant ajouter une page à notre application. Si vous n'avez pas encore une page, veuillez d'abord la créer. 
+
+Ensuite, sur le tableau de bord de l'application, veuillez accéder aux paramètres Messenger. Sur la rubrique Access Token , veuillez cliquer sur le bouton Add or Remove page, choisissez ensuite la page que vous allez ajouter.
 
 ![](https://cdn-images-1.medium.com/max/1000/1*Z04WjNsHBrPOQzFzRs2V2g.png)
 
@@ -52,10 +55,13 @@ Nous Allons utiliser Node/Express pour notre backend. Veuillez donc initialiser 
 
 Créons ensuite le fichier_ index.js_ qui nous servira de point d'entré dans l'application. Placez-le dans un nouveau dossier que vous appelé _server_. le chemin de ce fichier doit être _server/index.js_.
 
-Pour connecter notre backend à l'application Facebook, nous devons ajouter sur Facebook l'url de notre application. A fin de tester notre application en local nous allons utiliser ngrok pour créer un tunnel afin d'exposer notre application à l'extérieur. Créer un dossier _Messenger_ ajoutons-y un fichier appelé [webhookController](https://github.com/lemoissonM/findHouse/blob/main/server/Messenger/webhookController.js). Pour la vérification de notre url, créons une fonction et appelons-le _webHookVerification_. Elle nous permettra de vérifier la connexion de l'application Facebook à notre backend.
+Pour connecter notre backend à l'application Facebook, nous devons ajouter sur Facebook l'url de notre application. A fin de tester notre application en local nous allons utiliser ngrok pour créer un tunnel afin d'exposer notre application à l'extérieur.
+Créons un dossier _[Messenger](https://github.com/lemoissonM/findHouse/tree/main/server/Messenger)_ ajoutons-y un fichier appelé [webhookController](https://github.com/lemoissonM/findHouse/blob/main/server/Messenger/webhookController.js). 
+Pour la vérification de notre url, créons une fonction et appelons-le _webHookVerification_, Elle nous permettra de vérifier la connexion de l'application Facebook à notre backend.
 
 Créons ensuite une autre fonction et appelons la, _webhookcontroller_, elle permettra de recevoir et extraire les données importante chaque fois qu'un message est envoyé sur notre page.
-Importons ces deux fonctions dans notre fichier index et ajoutons deux routes à notre application. 
+
+Importons ces deux fonctions dans notre fichier [index.js](https://github.com/lemoissonM/findHouse/tree/main/server/index.js) et ajoutons deux routes à notre application. 
 Créons ensuite un fichier et appelons-le [handler.js](https://github.com/lemoissonM/findHouse/blob/main/server/Messenger/handler.js), il contiendra les fonctions ou l'on traitera les requêtes de l'utilisateur. Créons-y trois fonctions vide à savoir :
 * _handleMessage_
 * _handlePostback_
