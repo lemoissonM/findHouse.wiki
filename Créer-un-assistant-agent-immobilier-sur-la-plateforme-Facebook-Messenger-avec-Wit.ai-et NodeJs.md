@@ -1,5 +1,6 @@
-D'après le site Mordorintelligence, la valeur du marché des chatbots et assistant virtuels devrait atteindre les 102.29 milliard de dollars américain en 2025. Ils sont de plus en plus adoptés par plusieurs entreprises pour améliorer les services clients et bien d'autres objectifs. 
-Dans ce tutoriel, on va créer étape par étape un chatbot qui permettra aux utilisateurs de chercher des maisons en location ou à vendre sur la plateforme Messenger de Facebook. il pourra alors choisir de voir les détails de la dite maison ou voir la carte de localisation de la maison
+D'après le site [MordorIntelligence](https://www.mordorintelligence.com/industry-reports/chatbot-market), la valeur du marché des chatbots et assistant virtuels devrait atteindre les 102.29 milliard de dollars américain en 2025. Ils sont de plus en plus adoptés par plusieurs entreprises pour améliorer le service client et pour bien d'autres objectifs. 
+Dans ce tutoriel, on va créer étape par étape un chatbot qui permettra aux utilisateurs de chercher des maisons en location ou en vente sur la plateforme Messenger de Facebook. il pourra alors choisir de voir leur détails  ou une carte contenant leur localisation.
+
 ## Les technologies utilisées
 
 * **Node.js** : Node.js est un environnement d'exécution JavaScript gratuit, open-source et multi-plateforme qui permet aux développeurs d'écrire des outils de ligne de commande et des scripts côté serveur en dehors d'un navigateur selon le site nodejs.dev.
@@ -8,37 +9,37 @@ Dans ce tutoriel, on va créer étape par étape un chatbot qui permettra aux ut
 
 ## Prérequis
 
-* Un éditeur de code (VS Code, Atom, ou n'importe quel autre)
-* Une connaissance en Javascript spécialement la plateforme NodeJs avec le Framework ExpresJs. Si vous n'avez aucune notion en NodeJs, vous pouvez parcourir ce cours.
-* Un ordinateur 
-* Le gestionnaire de paquet npm doit être installé, vous pouvez le télécharger à ce lien.
+* **Un éditeur de code** (VS Code, Atom, ou n'importe quel autre)
+* Une connaissance en **Javascript** spécialement la plateforme NodeJs avec le Framework ExpresJs. Si vous n'avez aucune notion en NodeJs, vous pouvez parcourir ce cours.
+* **Un ordinateur** 
+* Le gestionnaire de paquet [npm](https://www.npmjs.com/) doit être installé.
 
 **Ce tutoriel est subdivisé en 5 étapes :**
 
 * Création d'une application Facebook
 * Créer notre application server avec Nodejs/Expess et configurer les webhook sur notre application Facebook.
 * L'introduction à wit.ai et le traitement des langages naturels
-* L'extraction des données du message de l'utilisateur 
-* Assemblages et test des codes 
+* Extraire les données du message de l'utilisateur et formuler uen reponse.
+* Test  
 
 ## Etape 1. Créer une application Facebook
 
-Pour créer une application sur Facebook il faut avoir un compte développeur. SI vous n'en avez pas encore, veuillez le créer à ce lien.
-Dans votre compte développeur, choisissez le menu MyApps , ensuite cliquer sur le bouton create app.
+Pour créer une application sur Facebook il faut avoir un compte développeur. SI vous n'en avez pas encore, veuillez le créer à ce [lien](https://developers.facebook.com/).
+Dans votre compte développeur, choisissez le menu **MyApps** , ensuite cliquer sur le bouton **create app**.
 ![](https://cdn-images-1.medium.com/max/1000/1*HlDpjfPXT4Oe-g8KocRtjA.png)
 
-Choisissez ensuite l'option Manage Business Intégration, qui va nous permettre de mettre en place notre Bot sur Messenger. 
+Choisissez ensuite l'option **Manage Business Intégration**. 
 
 ![](https://cdn-images-1.medium.com/max/1000/1*qXR_T-F-_HOvTj-MCKKBug.png)
 
-Sur la nouvelle page qui va s'afficher, compléter les informations relatives à l'application.
-Ayant déjà créer notre application, nous allons sur la page contenant les produits pouvant être ajouté à notre application, trouver Messenger et cliquez sur le bouton Set Up.
+Sur la nouvelle page qui va s'afficher, complétez les informations relatives à l'application.
+Ayant déjà créer notre application, Dirigeons-nous sur la page contenant les produits pouvant être ajouté à notre application, trouver **Messenger** et cliquez sur le bouton **Set Up**.
 
 ![](https://cdn-images-1.medium.com/max/1000/1*qyZOl3MAtq33va6-QYZKvw.png)
 
-Nous allons maintenant ajouter une page à notre application. Si vous n'avez pas encore une page, veuillez d'abord la créer. 
+Nous allons maintenant ajouter une page à notre application. Si vous n'avez pas encore une page, veuillez d'abord [la créer](https://www.facebook.com/help/104002523024878?helpref=about_content). 
 
-Ensuite, sur le tableau de bord de l'application, veuillez accéder aux paramètres Messenger. Sur la rubrique Access Token , veuillez cliquer sur le bouton Add or Remove page, choisissez ensuite la page que vous allez ajouter.
+Ensuite, sur le tableau de bord de l'application, veuillez accéder aux paramètres Messenger. Sur la rubrique Access Token , veuillez cliquer sur le bouton **Add or Remove page**, choisissez ensuite la page que vous allez ajouter.
 
 ![](https://cdn-images-1.medium.com/max/1000/1*Z04WjNsHBrPOQzFzRs2V2g.png)
 
@@ -55,7 +56,7 @@ Nous Allons utiliser Node/Express pour notre backend. Veuillez donc initialiser 
 
 Créons ensuite le fichier_ index.js_ qui nous servira de point d'entré dans l'application. Placez-le dans un nouveau dossier que vous appelé _server_. le chemin de ce fichier doit être _server/index.js_.
 
-Pour connecter notre backend à l'application Facebook, nous devons ajouter sur Facebook l'url de notre application. A fin de tester notre application en local nous allons utiliser ngrok pour créer un tunnel afin d'exposer notre application à l'extérieur.
+Pour connecter notre backend à l'application Facebook, nous devons ajouter sur Facebook l'url de notre application. A fin de tester notre application en local nous allons utiliser [ngrok](https://ngrok.com/) pour créer un tunnel afin d'exposer notre application à l'extérieur.
 Créons un dossier _[Messenger](https://github.com/lemoissonM/findHouse/tree/main/server/Messenger)_ ajoutons-y un fichier appelé [webhookController](https://github.com/lemoissonM/findHouse/blob/main/server/Messenger/webhookController.js). 
 Pour la vérification de notre url, créons une fonction et appelons-le _webHookVerification_, Elle nous permettra de vérifier la connexion de l'application Facebook à notre backend.
 
